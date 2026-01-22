@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Bài tập 1 - ngay1.js</h1>
+
+    <pre id="output"></pre> <!-- Hiển thị kết quả console.log -->
+
+    <script>
+        (function () {
+            const output = document.getElementById("output");
+            output.textContent = "";
+
+            const oldLog = console.log;
+            console.log = function (...args) {
+                oldLog.apply(console, args);
+                const line = args.map(x => {
+                    if (typeof x === "object") return JSON.stringify(x, null, 2);
+                    return String(x);
+                }).join(" ");
+                output.textContent += line + "\n";
+            };
+
+            const oldErr = console.error;
+            console.error = function (...args) {
+                oldErr.apply(console, args);
+                const line = args.map(x => String(x)).join(" ");
+                output.textContent += "[ERROR] " + line + "\n";
+            };
+        })();
+    </script>
+    <script src="./ngay1.js"></script>
+</body>
+
+</html>
