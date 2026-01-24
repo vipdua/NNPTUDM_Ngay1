@@ -1,72 +1,71 @@
-// Cau 1
+console.log("Câu 1:");
 function Product(id, name, price, quantity, category, isAvailable) {
-    this.id = id;                   // mã sản phẩm
-    this.name = name;               // tên sản phẩm
-    this.price = price;             // giá sản phẩm
-    this.quantity = quantity;       // số lượng tồn kho
-    this.category = category;       // danh mục sản phẩm
-    this.isAvailable = isAvailable; // trạng thái bán (true/false)
+    this.id = id;
+    this.name = name;
+    this.price = price;
+    this.quantity = quantity;
+    this.category = category;
+    this.isAvailable = isAvailable;
 }
+console.log(Product);
 
-// Cau 2
+console.log("\nCâu 2:");
 let products = [
-    new Product(1, "Bàn phím cơ", 850000, 20, "Accessories", true),
-    new Product(2, "Chuột không dây", 450000, 35, "Accessories", true),
-    new Product(3, "Màn hình 24 inch", 3500000, 15, "Desktop", true),
-    new Product(4, "Laptop Dell XPS 13", 25000000, 10, "Laptop", true),
-    new Product(5, "Ổ cứng SSD 1TB", 3000000, 25, "Desktop", true),
-    new Product(6, "Tai nghe Bluetooth", 1200000, 30, "Accessories", true),
-    new Product(7, "Máy in HP LaserJet", 5500000, 8, "Office", false),
-];
-
-console.log("PRODUCTS:");
+    new Product(1, "Iphone 14 Pro Max", 32000000, 10, "Điện thoại", true),
+    new Product(2, "Samsung Galaxy S23 Ultra", 25000000, 15, "Điện thoại", true),
+    new Product(3, "MacBook Pro 16 inch", 60000000, 5, "Laptop", false),
+    new Product(4, "Dell XPS 13", 40000000, 0, "Laptop", true),
+    new Product(5, "Sony WH-1000XM4", 8000000, 20, "Tai nghe", true),
+    new Product(6, "Bose QuietComfort 35 II", 7000000, 0, "Tai nghe", false),
+    new Product(7, "Bàn phím cơ", 850000, 0, "Accessories", true),
+    new Product(8, "Chuột không dây", 450000, 35, "Accessories", true),
+    new Product(9, "Màn hình 24 inch", 35000000, 15, "Desktop", true),
+    new Product(10, "Laptop Dell XPS 13", 250000000, 10, "Laptop", true),
+    new Product(11, "Ổ cứng SSD 1TB", 30000000, 25, "Desktop", true),
+    new Product(12, "Tai nghe Bluetooth", 12000000, 30, "Accessories", true),
+    new Product(13, "Máy in HP LaserJet", 55000000, 8, "Office", false),
+]
 console.log(products);
 
-// Cau 3
-let danhSachTenVaGia = products.map(p => ({ name: p.name, price: p.price })); // Lấy tên và giá sản phẩm
+// map (biến đổi): biến đổi từng phần tử -> mảng mới
 console.log("\nCâu 3:");
-console.log(danhSachTenVaGia);
+let NewProducts = products.map(p => ({ name: p.name, price: p.price }));
+console.log(NewProducts);
 
-// Cau 4
-let locSPConHang = products.filter(p => p.quantity > 0); // Lọc sản phẩm còn hàng
+// filter (lọc): giữ lại phần tử thỏa điều kiện – trả về true / false
 console.log("\nCâu 4:");
-console.log(locSPConHang);
+let InstockProducts = products.filter(p => p.quantity > 0);
+console.log(InstockProducts);
 
-// Cau 5
-let spTren30 = products.some(p => p.price > 30000000); // Kiểm tra có sản phẩm nào giá > 30 triệu
+// some (có ít nhất 1) phần tử thỏa?
 console.log("\nCâu 5:");
-console.log(spTren30);
+let CheckPorductAbove30M = products.some(p => p.price > 30000000);
+console.log(CheckPorductAbove30M);
 
-// Cau 6
-let locSPDANGBAN = products
-    .filter(p => p.category === "Accessories").every(p => p.isAvailable === true); // Kiểm tra tất cả sản phẩm trong danh mục "Accessories" có đang bán hay không
+// every (tất cả) phần tử đều thỏa?
 console.log("\nCâu 6:");
-console.log(locSPDANGBAN);
+let isAvailableProducts = products.filter(p => p.category === "Accessories").every(p => p.isAvailable === true);
+console.log(isAvailableProducts);
 
-// Cau 7
-let tinhTongTK = products.reduce((sum, p) => sum + p.price * p.quantity, 0); // Tính tổng giá trị tồn kho
+// reduce là hàm dùng để gom mảng thành 1 giá trị duy nhất
 console.log("\nCâu 7:");
-console.log(tinhTongTK.toLocaleString("vi-VN") + " VND"); // Định dạng tiền
+let TotalValue = products.reduce((total, p) => total + (p.price * p.quantity), 0);
+console.log(TotalValue);
 
-// Cau 8
+// for...of dùng cho mảng lặp qua lấy từng phần tử
 console.log("\nCâu 8:");
 for (const p of products) {
-    let status = p.isAvailable ? "Đang bán" : "Ngừng bán"; // Trạng thái sản phẩm
-    console.log(`${p.name} - ${p.category} - ${status}`);
+    console.log(`${p.name} - ${p.category} - ${p.isAvailable ? 'Đang bán' : 'Ngừng bán'}`);
 }
 
-// Cau 9
+// for...in dùng cho object lặp qua Lấy thuộc tính của object
 console.log("\nCâu 9:");
-for (const p of products) {          // duyệt từng sản phẩm
-    console.log("---- Product ----");
-    for (const key in p) {           // duyệt thuộc tính của sản phẩm đó
+for (const p of products) {
+    for (const key in p) {
         console.log(`${key}: ${p[key]}`);
     }
 }
 
-// Cau 10
-let inSPDangBanVaConHang = products
-    .filter(p => p.isAvailable === true && p.quantity > 0)  // Lọc sản phẩm đang bán và còn hàng
-    .map(p => p.name);                                      // Lấy tên sản phẩm
 console.log("\nCâu 10:");
-console.log(inSPDangBanVaConHang);
+let ArrayProductsisAvailableAndNotInStock = products.filter(p => p.isAvailable === true && p.quantity > 0).map(p => p.name);
+console.log(ArrayProductsisAvailableAndNotInStock);
